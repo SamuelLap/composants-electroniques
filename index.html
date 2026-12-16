@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Explorateur de composantes</title>
+  <meta name="description" content="Composantes électroniques en 3D : anatomie, brochage, vérification au multimètre et défi d'identification.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== En-tête (le texte vient de js/config.js) ===== -->
+  <header class="entete">
+    <div class="entete-logo" aria-hidden="true">
+      <!-- Petit logo dessiné en SVG : une résistance stylisée -->
+      <svg viewBox="0 0 48 48"><rect x="2" y="2" width="44" height="44" rx="10" fill="#0f766e"/><path d="M6 24h8l3-7 5 14 5-14 5 14 3-7h7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="entete-texte">
+      <h1 id="titre">Explorateur de composantes</h1>
+      <p id="sousTitre"></p>
+    </div>
+    <div class="entete-compte" id="compte"></div>
+  </header>
+
+  <div class="mise-en-page">
+
+    <!-- ===== Colonne 1 : catalogue ===== -->
+    <nav class="catalogue" aria-label="Catalogue des composantes">
+      <label class="recherche">
+        <span class="visuellement-cache">Rechercher une composante</span>
+        <input id="recherche" type="search" placeholder="Rechercher : 7805, zener, 4,7 k…" autocomplete="off">
+      </label>
+      <div id="categories" class="categories" role="tablist" aria-label="Catégories"></div>
+      <div id="liste" class="liste"></div>
+    </nav>
+
+    <!-- ===== Colonne 2 : visionneuse 3D ===== -->
+    <main class="centre">
+      <div class="titre-composante">
+        <h2 id="nomComposante">—</h2>
+        <div class="etiquettes">
+          <span class="etiquette" id="resumeComposante">—</span>
+          <span class="etiquette contour" id="boitierComposante">—</span>
+        </div>
+      </div>
+
+      <div class="scene" id="scene">
+        <canvas id="canvas3d" tabindex="0" aria-label="Modèle 3D. Glisser pour tourner, molette pour zoomer, clic pour identifier une partie. Flèches du clavier pour tourner."></canvas>
+        <div class="infobulle" id="infobulle" hidden></div>
+        <div class="defi-bandeau" id="defiBandeau" hidden>
+          <span id="defiQuestion">Trouve : —</span>
+          <span class="defi-score" id="defiScore">0 / 0</span>
+        </div>
+        <p class="aide-scene" id="aideScene">Glisser : tourner · Molette ou pincer : zoom · Clic : identifier</p>
+      </div>
+
+      <div class="barre-outils">
+        <button class="bouton" id="btnRecentrer" type="button">⟲ Recentrer</button>
+        <button class="bouton" id="btnRotation" type="button" aria-pressed="true">Rotation auto</button>
+        <button class="bouton" id="btnLien" type="button">Copier le lien</button>
+        <span class="espace"></span>
+        <button class="bouton accent" id="btnDefi" type="button" aria-pressed="false">🎯 Mode défi</button>
+        <label class="case" id="caseMelange" hidden>
+          <input type="checkbox" id="defiMelange"> Changer de composante à chaque question
+        </label>
+      </div>
+
+      <!-- Fiche de la partie choisie sur le modèle -->
+      <section class="partie-choisie" id="partieChoisie" aria-live="polite">
+        <p class="vide">Clique une partie du modèle (ou dans l'onglet « Anatomie ») pour savoir à quoi elle sert.</p>
+      </section>
+    </main>
+
+    <!-- ===== Colonne 3 : onglets d'information ===== -->
+    <aside class="panneau" aria-label="Fiche de la composante">
+      <div class="onglets" role="tablist">
+        <button role="tab" class="onglet" data-onglet="fiche" aria-selected="true">Fiche</button>
+        <button role="tab" class="onglet" data-onglet="anatomie" aria-selected="false">Anatomie</button>
+        <button role="tab" class="onglet" data-onglet="mesurer" aria-selected="false">Mesurer</button>
+        <button role="tab" class="onglet" data-onglet="utiliser" aria-selected="false">Utiliser</button>
+      </div>
+
+      <section class="contenu-onglet" data-contenu="fiche">
+        <p id="description"></p>
+        <h3>Caractéristiques</h3>
+        <dl class="caracteristiques" id="caracteristiques"></dl>
+        <h3>Symbole</h3>
+        <div class="symbole" id="symbole"></div>
+      </section>
+
+      <section class="contenu-onglet" data-contenu="anatomie" hidden>
+        <p class="note">Clique une ligne pour l'allumer sur le modèle.</p>
+        <ol class="parties" id="parties"></ol>
+      </section>
+
+      <section class="contenu-onglet" data-contenu="mesurer" hidden>
+        <div class="encadre multimetre">
+          <h3>Vérifier au multimètre</h3>
+          <p id="verification"></p>
+        </div>
+        <p class="note">Toujours mesurer une composante <strong>hors tension</strong>, sauf indication contraire. Pour une mesure sous tension, suivre les règles de sécurité de l'atelier.</p>
+      </section>
+
+      <section class="contenu-onglet" data-contenu="utiliser" hidden>
+        <h3>Utilisation</h3>
+        <p id="utilisation"></p>
+        <div id="blocLabos" hidden>
+          <h3>Dans nos labos</h3>
+          <p id="labos"></p>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <footer class="pied" id="pied"></footer>
+
+  <!-- Bibliothèque 3D (three.js, copie locale : fonctionne sans Internet) -->
+  <script src="vendor/three.min.js"></script>
+  <!-- Fichiers de l'outil, dans cet ordre -->
+  <script src="js/config.js"></script>
+  <script src="js/outils.js"></script>
+  <script src="js/symboles.js"></script>
+  <script src="js/composantes.js"></script>
+  <script src="js/modeles3d.js"></script>
+  <script src="js/visionneuse.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
