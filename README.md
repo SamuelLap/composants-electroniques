@@ -9,6 +9,7 @@ Pour chaque composante, l'élève peut :
 - lire la **fiche** : description, caractéristiques et symbole;
 - voir **comment la vérifier au multimètre**;
 - voir **où et comment on l'utilise**, avec un exemple de calcul;
+- ouvrir la **fiche technique** de la composante seule sur une page, prête à imprimer (bouton 📄 *Fiche technique*);
 - se pratiquer avec le **mode défi** : « Trouve la broche 3 », pointage et série de bonnes réponses.
 
 L'outil fonctionne **sans Internet** et **sans installation** : c'est seulement du HTML, du CSS et du JavaScript. Il suffit d'ouvrir `index.html` dans un navigateur.
@@ -21,6 +22,9 @@ L'outil fonctionne **sans Internet** et **sans installation** : c'est seulement 
 |---|---|---|
 | `js/config.js` | Titre, sous-titre, pied de page, composante de départ | ✅ Oui, au besoin |
 | `js/composantes.js` | **Le catalogue** : toutes les composantes et leurs textes | ✅ Oui, c'est le fichier principal |
+| `js/fiches.js` | **Les fiches techniques du cours** (tirées du document Word) | ✅ Oui, quand les fiches changent |
+| `fiche.html`, `js/fiche.js`, `css/fiche.css` | Page « fiche seule » à imprimer | Normalement non |
+| `outils/convertir_fiches.py` | Transforme le Word des fiches en `js/fiches.js` | Non |
 | `js/symboles.js` | Les symboles schématiques (dessins SVG) | Pour ajouter un symbole |
 | `js/modeles3d.js` | Les formes 3D | Pour ajouter un nouveau type de boîtier |
 | `css/style.css` | Couleurs et mise en page | Pour changer les couleurs (début du fichier) |
@@ -109,6 +113,40 @@ Règles à respecter :
 | `arduino` | `carte`, `usb`, `jack`, `numeriques`, `analogiques`, `alim`, `micro`, `reset`, `del13` |
 
 Pour un circuit intégré, la fonction `partiesCI(...)` crée les parties des broches à partir d'une simple liste (voir le NE555).
+
+### Mettre à jour les fiches techniques
+
+Le contenu des fiches vient du document Word *Fiches techniques* et se trouve dans `js/fiches.js`. Trois façons de le mettre à jour :
+
+1. **Le plus simple :** modifier le document Word, puis le redonner à Claude en lui demandant de mettre les fiches à jour dans le dépôt.
+2. **Soi-même avec le script** (il faut [pandoc](https://pandoc.org) et le module Python `beautifulsoup4`) :
+   ```
+   python3 outils/convertir_fiches.py "Fiches_Techniques.docx"
+   ```
+   Le script réécrit `js/fiches.js` au complet et affiche la liste des fiches trouvées.
+3. **Petite correction rapide :** modifier le texte directement dans `js/fiches.js` sur github.com (c'est du HTML entre accents graves `` ` ``). Attention : cette correction sera écrasée à la prochaine conversion du Word, alors faites-la aussi dans le Word.
+
+Règles pour le document Word :
+
+- Chaque fiche commence par un **Titre 1** (ex. « 10. Timer 555 »). Son identifiant est fabriqué à partir du titre, sans le numéro : `timer-555-ne555-lm555`.
+- Les sous-sections sont des **Titre 2** (ex. « 9.3 — Drivers de triac MOC301x »).
+- Les images du Word ne sont **pas** reprises : plusieurs viennent de sites Web et ne peuvent pas être republiées. La page de la fiche affiche le symbole de l'outil.
+- Si on renomme un Titre 1, il faut corriger son identifiant dans `LIENS_FICHES`.
+
+**Relier une composante à sa fiche :** à la fin de `js/composantes.js`, la liste `LIENS_FICHES` associe chaque composante à une fiche, et au besoin à une sous-section :
+
+```js
+"moc3021": ["opto-coupleurs", "9.3"],   // n'affiche que la description et la section 9.3
+"ne555":   ["timer-555-ne555-lm555"],   // affiche toute la fiche
+```
+
+Une composante qui n'est pas dans cette liste a quand même sa page : la fiche est alors construite avec les informations de l'explorateur (caractéristiques, brochage, vérification, utilisation).
+
+Adresses utiles :
+
+- `fiche.html` : liste de toutes les fiches
+- `fiche.html?id=ne555` : fiche d'une composante
+- `fiche.html?fiche=opto-coupleurs` : une fiche complète du cours
 
 ### Changer le titre ou la composante de départ
 

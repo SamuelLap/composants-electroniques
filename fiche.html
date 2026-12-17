@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fiche technique</title>
+  <link rel="stylesheet" href="css/fiche.css">
+</head>
+<body>
+  <!-- Barre du haut (cachée à l'impression) -->
+  <nav class="barre">
+    <a id="retour" href="index.html">← Retour à l'explorateur</a>
+    <a href="fiche.html">Toutes les fiches</a>
+    <span class="espace"></span>
+    <button type="button" onclick="window.print()">🖨️ Imprimer</button>
+  </nav>
+
+  <main class="page" id="page"></main>
+
+  <footer class="pied" id="pied"></footer>
+
+  <!-- Pas de 3D ici : seulement les données -->
+  <script src="js/config.js"></script>
+  <script src="js/outils.js"></script>
+  <script src="js/symboles.js"></script>
+  <script src="js/composantes.js"></script>
+  <script src="js/fiches.js"></script>
+  <script src="js/fiche.js"></script>
+</body>
+</html>

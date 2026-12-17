@@ -1,0 +1,70 @@
+/* ==========================================================================
+   fiche.css — Style de la page « fiche seule » (fiche.html)
+   Pensé pour l'écran ET pour l'impression (format lettre).
+   ========================================================================== */
+:root {
+  --texte: #1c2826;
+  --doux: #5b6b68;
+  --accent: #0f766e;
+  --accent-pale: #e6f4f2;
+  --bordure: #d9e0de;
+  --police: system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: var(--police); color: var(--texte); background: #eef2f1; line-height: 1.5; font-size: 15px; }
+
+/* Barre du haut */
+.barre { display: flex; align-items: center; gap: 16px; padding: 10px 20px; background: #12312d; position: sticky; top: 0; z-index: 2; }
+.barre a { color: #fff; text-decoration: none; font-size: 14px; }
+.barre a:hover { text-decoration: underline; }
+.barre .espace { flex: 1; }
+.barre button { font: inherit; font-size: 14px; border: 0; border-radius: 8px; padding: 7px 14px; background: #fff; color: #12312d; cursor: pointer; }
+
+/* La « feuille » */
+.page { max-width: 850px; margin: 24px auto; background: #fff; padding: 36px 44px; border-radius: 6px; box-shadow: 0 2px 12px rgba(0,0,0,.08); }
+.entete-fiche { display: flex; justify-content: space-between; align-items: center; gap: 20px; border-bottom: 3px solid var(--accent); padding-bottom: 14px; margin-bottom: 18px; }
+.surtitre { margin: 0; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); font-weight: 700; }
+.entete-fiche h1 { margin: 2px 0; font-size: 26px; line-height: 1.2; }
+.entete-fiche .sous { margin: 0; color: var(--doux); }
+.entete-fiche .symbole { width: 150px; flex-shrink: 0; color: var(--texte); }
+.entete-fiche .symbole svg { width: 100%; height: auto; }
+
+/* Contenu */
+.contenu h2 { font-size: 17px; color: var(--accent); margin: 22px 0 8px; padding-bottom: 3px; border-bottom: 1px solid var(--bordure); }
+.contenu h2.titre-famille { font-size: 19px; color: var(--texte); border: 0; margin-top: 0; }
+.contenu h3 { font-size: 15px; margin: 16px 0 6px; }
+.voir-tout { margin-top: 18px; font-size: 14px; }
+@media print { .voir-tout { display: none; } }
+.contenu p { margin: 0 0 8px; }
+.contenu ul, .contenu ol { margin: 0 0 10px; padding-left: 22px; }
+.contenu li p { margin: 0; }
+.contenu a { color: var(--accent); word-break: break-word; }
+.contenu table { width: 100%; border-collapse: collapse; margin: 6px 0 12px; font-size: 14px; }
+.contenu th, .contenu td { border: 1px solid var(--bordure); padding: 5px 8px; text-align: left; vertical-align: top; }
+.contenu thead th { background: var(--accent-pale); }
+.contenu td p, .contenu th p { margin: 0; }
+.contenu table.deux-colonnes th { width: 34%; background: #f6f8f7; font-weight: 600; }
+.encadre { background: var(--accent-pale); border-left: 4px solid var(--accent); border-radius: 4px; padding: 10px 14px; margin: 6px 0 12px; }
+.encadre p { margin: 0 0 4px; }
+.colonnes { columns: 2; column-gap: 32px; }
+.colonnes li { break-inside: avoid; margin-bottom: 3px; }
+
+.pied { text-align: center; font-size: 12.5px; color: var(--doux); padding: 0 16px 28px; }
+
+@media (max-width: 700px) {
+  .page { margin: 0; padding: 20px 16px; border-radius: 0; }
+  .entete-fiche { flex-direction: column; align-items: flex-start; }
+  .colonnes { columns: 1; }
+}
+
+/* Impression : seulement la feuille */
+@media print {
+  @page { size: letter; margin: 15mm; }
+  body { background: #fff; font-size: 11pt; }
+  .barre { display: none; }
+  .page { margin: 0; padding: 0; box-shadow: none; max-width: none; }
+  .contenu a { color: var(--texte); }
+  .contenu h2, .contenu h3 { break-after: avoid; }
+  .contenu table, .encadre { break-inside: avoid; }
+  .pied { padding-top: 12px; }
+}

@@ -99,6 +99,7 @@
     // Marquer l'item actif dans le catalogue et mémoriser le choix
     document.querySelectorAll("#liste .item").forEach((b) => b.setAttribute("aria-current", b.dataset.id === c.id));
     history.replaceState(null, "", "#" + c.id);
+    $("lienFiche").href = "fiche.html?id=" + encodeURIComponent(c.id);
     try { localStorage.setItem(CLE_MEMOIRE, c.id); } catch (_) { /* navigation privée */ }
 
     if (defi.actif && !garderDefi) nouvelleQuestion();

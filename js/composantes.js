@@ -922,3 +922,35 @@ ajouter({
   utilisation: "Une sortie fournit au plus 20 mA : assez pour une DEL avec 220 Ω, pas pour un relais ou un moteur (passer par un transistor, un MOSFET ou un optocoupleur). Toutes les masses doivent être communes, sauf quand on isole volontairement avec un optocoupleur.",
   labos: ""
 });
+
+/* ==========================================================================
+   LIENS VERS LES FICHES TECHNIQUES DU COURS (js/fiches.js)
+   « id de la composante »: ["id de la fiche", "début du sous-titre où aller (facultatif)"]
+   Une composante absente de cette liste a quand même une fiche : elle est
+   alors construite automatiquement à partir des informations ci-dessus.
+   ========================================================================== */
+const LIENS_FICHES = {
+  "1n4001": ["diodes-de-redressement"],
+  "1n4007": ["diodes-de-redressement"],
+  "1n4733a": ["diodes-zener"],
+  "1n4742a": ["diodes-zener"],
+  "lm7805": ["regulateurs-de-tension-positifs-fixes"],
+  "lm7812": ["regulateurs-de-tension-positifs-fixes"],
+  "lm7905": ["regulateurs-de-tension-negatifs-fixes"],
+  "lm317": ["regulateur-de-tension-variable"],
+  "2n3904": ["transistors-bipolaires-bjt", "2N3904"],
+  "2n3906": ["transistors-bipolaires-bjt", "2N3904"],
+  "2n2222a": ["transistors-bipolaires-bjt", "2N2222A"],
+  "del-rouge": ["del"], "del-jaune": ["del"], "del-verte": ["del"], "del-bleue": ["del"],
+  "afficheur7": ["afficheurs-7-segments-a-del"],
+  "4n25": ["opto-coupleurs", "9.1"],
+  "4n35": ["opto-coupleurs", "9.2"],
+  "moc3021": ["opto-coupleurs", "9.3"],
+  "h21a1": ["opto-coupleurs", "9.4"],
+  "ne555": ["timer-555-ne555-lm555"],
+  "c106d": ["scr"],
+  "2n6073": ["triac"],
+  "lm741": ["amplificateurs-operationnels-ampli-op", "LM741"],
+  "lm358": ["amplificateurs-operationnels-ampli-op", "LM358"],
+  "lm324": ["amplificateurs-operationnels-ampli-op", "LM358"]
+};
