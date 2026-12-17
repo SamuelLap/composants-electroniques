@@ -28,6 +28,7 @@ L'outil fonctionne **sans Internet** et **sans installation** : c'est seulement 
 | `js/symboles.js` | Les symboles schématiques (dessins SVG) | Pour ajouter un symbole |
 | `js/modeles3d.js` | Les formes 3D | Pour ajouter un nouveau type de boîtier |
 | `css/style.css` | Couleurs et mise en page | Pour changer les couleurs (début du fichier) |
+| `manifest.webmanifest`, `sw.js`, `js/installation.js`, `icones/` | Installation comme application et mode hors ligne | Normalement non |
 | `js/app.js`, `js/visionneuse.js` | Fonctionnement de l'interface et de la 3D | Normalement non |
 | `vendor/three.min.js` | Bibliothèque 3D (three.js r158, licence MIT) | Non |
 
@@ -164,6 +165,18 @@ Au début de `css/style.css`, section « Couleurs » : change `--accent` (bouton
 2. Sous « Build and deployment », choisis **Deploy from a branch**, branche **main**, dossier **/ (root)**, puis **Save**.
 3. Après une ou deux minutes, le site est en ligne à :
    **https://samuellap.github.io/composants-electroniques/**
+
+### Installer l'outil comme une application
+
+Une fois le site en ligne (GitHub Pages), les élèves peuvent installer l'outil sur leur appareil. Il s'ouvre alors dans sa propre fenêtre, avec son icône, et **fonctionne sans Internet**.
+
+- **Ordinateur ou Chromebook (Chrome, Edge) :** cliquer le bouton **⬇ Installer l'application** en haut à droite, ou l'icône d'installation dans la barre d'adresse.
+- **Android (Chrome) :** menu **⋮** → **Installer l'application** (ou « Ajouter à l'écran d'accueil »).
+- **iPhone / iPad (Safari) :** bouton **Partager** → **Sur l'écran d'accueil**.
+
+Les mises à jour publiées sur GitHub arrivent toutes seules : l'application garde une copie des fichiers et la rafraîchit en arrière-plan quand Internet est disponible (la nouveauté paraît à l'ouverture suivante). Les fichiers qui gèrent ça : `manifest.webmanifest`, `sw.js`, `js/installation.js` et le dossier `icones/`.
+
+> L'installation ne fonctionne que sur le site en ligne, pas en ouvrant `index.html` directement depuis un dossier.
 
 ### Envoyer un lien vers une composante précise
 

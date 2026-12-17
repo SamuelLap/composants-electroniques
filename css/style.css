@@ -41,6 +41,8 @@ button { font: inherit; cursor: pointer; }
 .entete-logo svg { width: 44px; height: 44px; display: block; }
 .entete h1 { font-size: clamp(20px, 2.6vw, 28px); font-weight: 700; letter-spacing: .01em; }
 .entete p { margin: 2px 0 0; font-size: 14px; opacity: .8; }
+.bouton-installer { margin-left: auto; border: 0; border-radius: 999px; padding: 6px 14px; background: #fff; color: #12312d; font-weight: 600; font-size: 14px; }
+.bouton-installer + .entete-compte { margin-left: 0; }
 .entete-compte { margin-left: auto; font-family: var(--police-mono); font-size: 13px; background: rgba(255,255,255,.1); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
 
 /* ----- Grille principale : catalogue | visionneuse | panneau ----- */

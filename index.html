@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Explorateur de composantes</title>
   <meta name="description" content="Composantes électroniques en 3D : anatomie, brochage, vérification au multimètre et défi d'identification.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#12312d">
+  <link rel="icon" href="icones/icone.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Composantes">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -19,6 +24,7 @@
       <h1 id="titre">Explorateur de composantes</h1>
       <p id="sousTitre"></p>
     </div>
+    <button class="bouton-installer" id="btnInstaller" type="button" hidden>⬇ Installer l'application</button>
     <div class="entete-compte" id="compte"></div>
   </header>
 
@@ -125,5 +131,6 @@
   <script src="js/modeles3d.js"></script>
   <script src="js/visionneuse.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/installation.js"></script>
 </body>
 </html>
